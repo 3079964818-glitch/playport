@@ -373,7 +373,7 @@ private struct TopBar: View {
             }
             .buttonStyle(.plain)
             .padding(.leading, 10)
-            .accessibilityLabel("Settings")
+            .accessibilityLabel(L10n.s("Settings"))
         }
         .frame(height: 48)
     }

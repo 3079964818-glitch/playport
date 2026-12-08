@@ -455,7 +455,9 @@ struct InGameMenuView: View {
                 .contentShape(Rectangle())
                 .onTapGesture {}   // the game behind takes no touches
             VStack(alignment: .leading, spacing: 3) {
-                Text(QuickMenu.playing(seconds: Date().timeIntervalSince(launch.startedAt)).uppercased())
+                let playing = QuickMenu.playing(seconds: Date().timeIntervalSince(launch.startedAt))
+                let playingShown = L10n.s(playing)
+                Text(playingShown == playing ? playingShown.uppercased() : playingShown)
                     .font(.system(size: 11, weight: .semibold)).tracking(1.1).foregroundStyle(PP.muted)
                     .padding(.horizontal, 14)
                 Text(launch.title).font(PP.display(24)).lineLimit(1).minimumScaleFactor(0.6)
@@ -528,11 +530,11 @@ struct InGameMenuView: View {
         let ringed = model.menu.ring == item
         return Button { model.choose(item) } label: {
             HStack(spacing: 12) {
-                Text(item.title).font(.system(size: 15, weight: .medium))
+                Text(L10n.s(item.title)).font(.system(size: 15, weight: .medium))
                     .foregroundStyle(ringed ? PP.background : item == .quit ? Color(hex: 0xFF9A8A) : PP.text)
                 Spacer(minLength: 0)
                 if let v = value(item) {
-                    Text(v).font(.system(size: 13)).foregroundStyle(ringed ? PP.background.opacity(0.7) : PP.muted)
+                    Text(L10n.s(v)).font(.system(size: 13)).foregroundStyle(ringed ? PP.background.opacity(0.7) : PP.muted)
                         .lineLimit(1)
                 }
             }
@@ -659,9 +661,9 @@ private struct ControlsPanel: View {
         HStack {
             VStack(alignment: .leading, spacing: 0) {
                 // One line: "Controller" wrapped beside its three modes (touch controls 3c).
-                Text(r.title).font(.system(size: 14, weight: .medium)).lineLimit(1).fixedSize()
+                Text(L10n.s(r.title)).font(.system(size: 14, weight: .medium)).lineLimit(1).fixedSize()
                 if let subtitle {
-                    Text(subtitle + (edit == nil ? "" : " ›")).font(.system(size: 10, weight: edit == nil ? .regular : .semibold))
+                    Text(L10n.s(subtitle) + (edit == nil ? "" : " ›")).font(.system(size: 10, weight: edit == nil ? .regular : .semibold))
                         .foregroundStyle(edit == nil ? PP.muted : PP.accent).lineLimit(1).minimumScaleFactor(0.8)
                 }
             }
@@ -686,7 +688,7 @@ private struct ControlsPanel: View {
     where T.RawValue == String {
         HStack(spacing: 2) {
             ForEach(all, id: \.self) { v in
-                Text(v[keyPath: title]).font(.system(size: 12, weight: .semibold))
+                Text(L10n.s(v[keyPath: title])).font(.system(size: 12, weight: .semibold))
                     .lineLimit(1).fixedSize()   // the subtitle beside it gives way, never a value
                     .foregroundStyle(v == current ? PP.background : PP.muted)
                     .padding(.horizontal, compact ? 6 : 9).padding(.vertical, 5)
@@ -704,7 +706,7 @@ private struct ControlsPanel: View {
     private func stepper(_ r: QuickMenuControlsRow, _ value: String) -> some View {
         HStack(spacing: 8) {
             arrow(r, "‹", by: -1)
-            Text(value).font(.system(size: 14, weight: .semibold))
+            Text(L10n.s(value)).font(.system(size: 14, weight: .semibold))
             arrow(r, "›", by: 1)
         }
     }

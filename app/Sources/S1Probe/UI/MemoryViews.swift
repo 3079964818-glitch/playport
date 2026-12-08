@@ -16,7 +16,7 @@ struct MemoryWarning: View {
     var body: some View {
         VStack(alignment: .leading) {
             if let text = MemoryNote.lowLimit(limitMB) {
-                Text(text).foregroundStyle(.orange)
+                Text(L10n.s(text)).foregroundStyle(.orange)
             }
         }
         .task { await MemoryLimit.follow { limitMB = $0.effectiveMB } }
@@ -40,14 +40,14 @@ enum MemoryNote {
     /// The game page's warning under Play; nil when the limit is not low or not reported.
     static func lowLimit(_ limitMB: Int?) -> String? {
         guard let limit = limitMB, limit < lowLimitMB else { return nil }
-        return "iOS lets Playport use \(ByteCount.format(mb: limit)) of memory. A larger game may need more, "
-            + "and iOS closes a game that goes past it."
+        return L10n.format("iOS lets Playport use %@ of memory. A larger game may need more, and iOS closes a game that goes past it.",
+                            ByteCount.format(mb: limit))
     }
 
     /// The game page's note on a last Play iOS ended for memory, with its peak and the limit.
     static func killed(_ k: MemoryKill) -> String {
-        "Ended for memory on its last play: it reached \(ByteCount.format(mb: k.peakMB)), and iOS lets Playport use "
-            + "\(ByteCount.format(mb: k.limitMB)). " + advice
+        L10n.format("Ended for memory on its last play: it reached %@, and iOS lets Playport use %@. %@",
+                    ByteCount.format(mb: k.peakMB), ByteCount.format(mb: k.limitMB), L10n.s(advice))
     }
 
     /// The signature's entitlement decides the advice: a copy without it can get more by

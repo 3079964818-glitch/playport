@@ -259,12 +259,12 @@ struct JitSetupSheet: View {
                             Button("Open Settings") { pairing.openSettings() }
                                 .buttonStyle(.borderedProminent).controlSize(.large)
                         }
-                        Text(pairing.status)
+                        Text(L10n.s(pairing.status))
                         Text("Playport finishes setup by itself when you come back.")
                             .font(.footnote).foregroundStyle(.secondary)
                     } else {
                         if setup.phase != .failed { ProgressView() }
-                        Text(setup.message)
+                        Text(L10n.s(setup.message))
                     }
                     if setup.phase == .failed {
                         Button("Continue") { setup.retry() }.buttonStyle(.borderedProminent)

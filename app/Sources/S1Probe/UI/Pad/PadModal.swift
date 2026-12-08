@@ -141,7 +141,7 @@ struct PadModalHint: View {
             HStack(spacing: 6) {
                 PadGlyph(button: button)
                 if let also { PadGlyph(button: also) }
-                Text(label).font(.system(size: 13)).foregroundStyle(PP.soft)
+                Text(L10n.s(label)).font(.system(size: 13)).foregroundStyle(PP.soft)
             }
             .padding(.horizontal, 8).padding(.vertical, 4)
             .contentShape(Capsule())

@@ -14,7 +14,7 @@ struct SteamInstallStatus: View {
 
     var body: some View {
         if let job = installs.jobs[.steam(game.id)] {
-            Text(job.status).font(.caption.bold()).foregroundStyle(.tint)
+            Text(L10n.s(job.status)).font(.caption.bold()).foregroundStyle(.tint)
         } else if let t = library.catalog.titles.first(where: { $0.appID == game.id }) {
             let update = Self.updateAvailable(t, game.info)
             Text(update ? "Update available" : "Installed")

@@ -62,3 +62,7 @@ resources:
   # The licences and notices of everything in the app (docs/NOTICES.md, "The app's
   # selection"), staged by the pipeline's notices stage; both variants carry it.
   - Staged/Licenses
+  # Simplified Chinese UI strings. xtool copies the directory's last component,
+  # so this lands as zh-Hans.lproj at the app root and iOS selects it from the
+  # system language. The release package still resolves it through Sources/.
+  - Sources/S1Probe/zh-Hans.lproj

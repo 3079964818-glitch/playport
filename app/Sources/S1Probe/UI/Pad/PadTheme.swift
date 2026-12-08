@@ -97,7 +97,7 @@ struct PadFooter: View {
                     HStack(spacing: 6) {
                         PadGlyph(button: h.button)
                         if let b = h.also { PadGlyph(button: b) }
-                        Text(h.label).font(.system(size: 13)).foregroundStyle(PP.soft)
+                        Text(L10n.s(h.label)).font(.system(size: 13)).foregroundStyle(PP.soft)
                     }
                     .padding(.horizontal, 8).padding(.vertical, 4)
                     .contentShape(Capsule())

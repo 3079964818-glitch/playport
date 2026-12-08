@@ -323,10 +323,10 @@ private struct GameDetailPage: View {
                 (SteamAPISwap.state(in: root), SteamStub.sites(in: root))
             }.value
         }
-        .alert("Can't start \(name)", isPresented: Binding(get: { playError != nil }, set: { if !$0 { playError = nil } })) {
+        .alert(L10n.format("Can't start %@", name), isPresented: Binding(get: { playError != nil }, set: { if !$0 { playError = nil } })) {
             Button("OK") {}
         } message: {
-            Text(playError ?? "")
+            Text(L10n.s(playError ?? ""))
         }
     }
 
@@ -557,7 +557,7 @@ private struct GameDetailPage: View {
     private func jobControls(_ job: Downloads.Job) -> some View {
         VStack(alignment: .leading, spacing: 5) {
             HStack {
-                Text(job.status).font(.system(size: 15, weight: .semibold)).foregroundStyle(PP.text)
+                Text(L10n.s(job.status)).font(.system(size: 15, weight: .semibold)).foregroundStyle(PP.text)
                 Spacer(minLength: 8)
                 if let d = job.detail { Text(d).font(.system(size: 12)).foregroundStyle(PP.muted).monospacedDigit() }
             }
@@ -690,7 +690,7 @@ private struct GameDetailPage: View {
                 }
                 // Its last Play was ended for memory (PlayportKit MemoryKill): said, never a reason not to play.
                 if let kill = t.memoryKill {
-                    Text(MemoryNote.killed(kill)).foregroundStyle(.orange).accessibilityIdentifier("memory-kill")
+                    Text(L10n.s(MemoryNote.killed(kill))).foregroundStyle(.orange).accessibilityIdentifier("memory-kill")
                 }
                 riskNotice(t)
             } else if let g {
@@ -1621,7 +1621,7 @@ private struct PrimaryButton: View {
     var body: some View {
         HStack(spacing: 10) {
             PadGlyph(button: .a, inverted: enabled)
-            Text(title).font(PP.display(20)).lineLimit(1)
+            Text(L10n.s(title)).font(PP.display(20)).lineLimit(1)
         }
         .foregroundStyle(enabled ? PP.onAccent : PP.muted)
         .padding(.leading, 14).padding(.trailing, 26)
@@ -1644,7 +1644,7 @@ private struct SecondaryButton: View {
     var body: some View {
         HStack(spacing: 8) {
             if let systemImage { Image(systemName: systemImage).font(.system(size: 14)) }
-            Text(title).font(.system(size: 14, weight: .semibold)).lineLimit(1)
+            Text(L10n.s(title)).font(.system(size: 14, weight: .semibold)).lineLimit(1)
             if let glyph { PadGlyph(button: glyph).padding(.leading, 2) }
         }
         .foregroundStyle(enabled ? PP.text : PP.muted)
@@ -1778,7 +1778,8 @@ enum JitNote {
         let more = poolMB > 0 && poolMB < JitPool.sizeMB
             ? "Less than usual was set aside: Settings › Developer's Simulated JIT memory makes it smaller."
             : "This game needs more than Playport sets aside."
-        return "Playport set aside \(size)JIT memory for the game, and \(what) filled it. \(more)"
+        return L10n.format("Playport set aside %@JIT memory for the game, and %@ filled it. %@",
+                            size, L10n.s(what), L10n.s(more))
     }
 
     /// Why a game ended on FEX's host band filling (LaunchMessage, decision 0120): its size is

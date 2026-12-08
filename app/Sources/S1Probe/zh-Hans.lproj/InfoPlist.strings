@@ -1,0 +1,6 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Permission prompts. The display name stays Playport. */
+
+"NSPhotoLibraryAddUsageDescription" = "Playport 会把你在游戏内菜单中截取的截图保存到“照片”。";
+"NSLocalNetworkUsageDescription" = "Playport 会广播一个配对主机，以便这台 iPhone 无需电脑即可设置游戏调试。";
+"CFBundleDisplayName" = "Playport";
