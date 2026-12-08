@@ -293,14 +293,14 @@ struct SetupView: View {
                         .frame(width: 26, height: 26).background(PP.line, in: Circle())
                 }
             }
-            Text(item.title).font(PP.display(18))
-            Text(item.detail).font(.system(size: 12)).foregroundStyle(PP.muted).lineSpacing(2)
+            Text(L10n.s(item.title)).font(PP.display(18))
+            Text(L10n.s(item.detail)).font(.system(size: 12)).foregroundStyle(PP.muted).lineSpacing(2)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
             if ringed, let action = item.action {
                 HStack(spacing: 6) {
                     PadGlyph(button: .a, inverted: true)
-                    Text(action).font(.system(size: 13, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.8)
+                    Text(L10n.s(action)).font(.system(size: 13, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.8)
                 }
                 .foregroundStyle(PP.onAccent)
                 .padding(.horizontal, 10).padding(.vertical, 7)

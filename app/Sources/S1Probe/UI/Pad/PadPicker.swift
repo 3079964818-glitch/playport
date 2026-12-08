@@ -96,16 +96,16 @@ struct PadPickerPanel: View {
     private var panel: some View {
         VStack(alignment: .leading, spacing: 3) {
             if let context = session.context {
-                Text(context).font(.system(size: 12)).foregroundStyle(PP.muted).padding(.horizontal, 14)
+                Text(L10n.s(context)).font(.system(size: 12)).foregroundStyle(PP.muted).padding(.horizontal, 14)
             }
-            Text(session.title).font(PP.display(22)).foregroundStyle(PP.text)
+            Text(L10n.s(session.title)).font(PP.display(22)).foregroundStyle(PP.text)
                 .padding(.horizontal, 14).padding(.bottom, 8)
             ScrollViewReader { proxy in
                 ScrollView(.vertical, showsIndicators: false) {
                     VStack(spacing: 3) {
                         ForEach(session.options.indices, id: \.self) { i in
                             if let section = session.options[i].section, i == 0 || session.options[i - 1].section != section {
-                                Text(section).font(.system(size: 12, weight: .semibold)).foregroundStyle(PP.muted)
+                                Text(L10n.s(section)).font(.system(size: 12, weight: .semibold)).foregroundStyle(PP.muted)
                                     .frame(maxWidth: .infinity, alignment: .leading)
                                     .padding(.horizontal, 14).padding(.top, i == 0 ? 0 : 10).padding(.bottom, 2)
                             }
@@ -113,7 +113,7 @@ struct PadPickerPanel: View {
                                 .onTapGesture { session.pick(i) }
                         }
                         if let note = session.note {
-                            Text(note).font(.system(size: 12)).foregroundStyle(PP.muted).lineSpacing(3)
+                            Text(L10n.s(note)).font(.system(size: 12)).foregroundStyle(PP.muted).lineSpacing(3)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .padding(.horizontal, 14).padding(.top, 10)
                         }
@@ -138,10 +138,10 @@ struct PadPickerPanel: View {
                 .strokeBorder(on ? (current ? PP.background : Color(hex: 0x3A4452)) : (current ? PP.accent : Color(hex: 0x4A5667)),
                               lineWidth: current ? 5 : 2)
                 .frame(width: 16, height: 16)
-            Text(o.label).font(.system(size: 15, weight: .medium))
+            Text(L10n.s(o.label)).font(.system(size: 15, weight: .medium))
             Spacer(minLength: 8)
             if let d = o.detail {
-                Text(d).font(.system(size: 12)).foregroundStyle(on ? Color(hex: 0x3A4452) : PP.muted).lineLimit(1)
+                Text(L10n.s(d)).font(.system(size: 12)).foregroundStyle(on ? Color(hex: 0x3A4452) : PP.muted).lineLimit(1)
             }
         }
         .foregroundStyle(on ? PP.background : PP.text)
@@ -169,7 +169,7 @@ struct PadValueRow: View {
         PadRowBody(title: title, subtitle: subtitle, style: .card) {
             HStack(spacing: 8) {
                 arrow("‹", by: -1)
-                Text(values.indices.contains(index) ? values[index] : "–")
+                Text(values.indices.contains(index) ? L10n.s(values[index]) : "–")
                     .font(.system(size: 14, weight: .semibold)).foregroundStyle(PP.text)
                 arrow("›", by: 1)
             }

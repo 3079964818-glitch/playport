@@ -177,7 +177,8 @@ let package = Package(
             // Runtime/ ships at the app root through xtool.yml `resources`, not
             // as a SwiftPM resource bundle: ntdll resolves nls/ and <arch>-windows/
             // against the executable's directory. Dev/ is the UI driver and the scripted pad.
-            exclude: ["Runtime"] + (release ? ["Dev"] : []),
+            // zh-Hans.lproj is shipped at the app root by xtool.yml, not as a SwiftPM resource.
+            exclude: ["Runtime", "zh-Hans.lproj"] + (release ? ["Dev"] : []),
             swiftSettings: release ? [.define("PLAYPORT_RELEASE")] : [],
             linkerSettings: [
                 .linkedFramework("GameController"),

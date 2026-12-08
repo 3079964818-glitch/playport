@@ -325,7 +325,7 @@ private struct LibraryGridView: View {
             .buttonStyle(.plain)
             .accessibilityIdentifier("library-add")
             Button { grid.openFilterSort() } label: {
-                Text("Sort: \(LibraryGrid.label(grid.sort))")
+                Text(L10n.format("Sort: %@", L10n.s(LibraryGrid.label(grid.sort))))
                     .font(.system(size: 12)).foregroundStyle(PP.muted)
                     .padding(.horizontal, 8).padding(.vertical, 4)
             }
@@ -333,7 +333,7 @@ private struct LibraryGridView: View {
             .accessibilityIdentifier("library-sort")
             // Styled as the sort beside it; a tap flips it, ⧉ does too (it is not in the ring).
             Button { grid.installedOnly.toggle() } label: {
-                Text("Installed only: \(grid.installedOnly ? "On" : "Off")")
+                Text(L10n.format("Installed only: %@", L10n.s(grid.installedOnly ? "On" : "Off")))
                     .font(.system(size: 12)).foregroundStyle(PP.muted)
                     .padding(.horizontal, 8).padding(.vertical, 4)
             }
@@ -445,8 +445,8 @@ private struct LibraryGridView: View {
     @ViewBuilder
     private var empty: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(emptyTitle).font(PP.display(24)).foregroundStyle(PP.text)
-            Text(emptyText).font(.system(size: 13)).foregroundStyle(PP.soft)
+            Text(L10n.s(emptyTitle)).font(PP.display(24)).foregroundStyle(PP.text)
+            Text(L10n.s(emptyText)).font(.system(size: 13)).foregroundStyle(PP.soft)
             if needsSignIn {
                 EmptyButton(text: "Steam account", primary: true)
                     .padItem("signin", hint: "Open", cornerRadius: 14) { _ = nav.open("account") }.padding(.top, 6)
@@ -523,7 +523,7 @@ private struct EmptyButton: View {
     let primary: Bool
 
     var body: some View {
-        Text(text)
+        Text(L10n.s(text))
             .font(.system(size: 13, weight: .bold)).foregroundStyle(primary ? PP.onAccent : PP.text)
             .padding(.horizontal, 14).padding(.vertical, 6)
             .background(primary ? PP.accent : PP.line, in: Capsule())

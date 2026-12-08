@@ -54,7 +54,7 @@ struct PadRow: View {
             HStack(spacing: 6) {
                 if changed { Circle().fill(PP.accent).frame(width: 7, height: 7) }
                 if let value {
-                    Text(value).lineLimit(1)
+                    Text(L10n.s(value)).lineLimit(1)
                 }
                 switch accessory {
                 case .none: EmptyView()
@@ -82,11 +82,11 @@ struct PadRowBody<Trailing: View>: View {
     var body: some View {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 1) {
-                Text(title).font(.system(size: 15, weight: .medium)).lineLimit(1)
+                Text(L10n.s(title)).font(.system(size: 15, weight: .medium)).lineLimit(1)
                     .foregroundStyle(selected ? (destructive ? Color(hex: 0xB0301E) : PP.background)
                                      : destructive ? Color(hex: 0xFF9A8A) : PP.text)
                 if let subtitle {
-                    Text(subtitle).font(.system(size: 12)).lineLimit(subtitleLines)
+                    Text(L10n.s(subtitle)).font(.system(size: 12)).lineLimit(subtitleLines)
                         .fixedSize(horizontal: false, vertical: subtitleLines == nil)
                         .foregroundStyle(selected ? Color(hex: 0x3A4452) : PP.muted)
                 }
@@ -106,7 +106,8 @@ struct PadSectionHeader: View {
     let text: String
 
     var body: some View {
-        Text(text.uppercased())
+        let shown = L10n.s(text)
+        Text(shown == text ? shown.uppercased() : shown)
             .font(.system(size: 11, weight: .semibold)).tracking(1.1)
             .foregroundStyle(PP.muted)
             .frame(maxWidth: .infinity, alignment: .leading)

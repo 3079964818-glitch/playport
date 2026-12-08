@@ -63,12 +63,12 @@ struct HomeView: View {
                 Color.clear.overlay { GameArt(appID: t.appID, name: t.name, kind: .hero, titleID: t.id, storeKey: t.key) }.clipped()
                 LinearGradient(colors: [.clear, PP.background.opacity(0.85)], startPoint: .center, endPoint: .bottom)
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(t.lastPlayed == nil ? "Ready to play" : "Continue playing")
+                    Text(L10n.s(t.lastPlayed == nil ? "Ready to play" : "Continue playing"))
                         .font(.system(size: 12, weight: .semibold)).tracking(1.2).textCase(.uppercase)
                         .foregroundStyle(PP.accent)
                     Text(t.name).font(PP.display(34)).foregroundStyle(PP.text).lineLimit(1).minimumScaleFactor(0.6)
                     if let played = Self.played(t) {
-                        Text(played).font(.system(size: 13)).foregroundStyle(PP.soft).lineLimit(1)
+                        Text(L10n.s(played)).font(.system(size: 13)).foregroundStyle(PP.soft).lineLimit(1)
                             .padding(.top, 6)
                     }
                 }
@@ -243,7 +243,7 @@ private struct HomeCard<Content: View>: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 5) {
-            Text(label).font(.system(size: 11, weight: .semibold)).tracking(1.1).textCase(.uppercase).foregroundStyle(PP.muted)
+            Text(L10n.s(label)).font(.system(size: 11, weight: .semibold)).tracking(1.1).textCase(.uppercase).foregroundStyle(PP.muted)
             content
         }
         .padding(.horizontal, 14).padding(.vertical, 10)

@@ -63,7 +63,7 @@ private struct LicenceParagraph: View {
     var warning = false
 
     var body: some View {
-        Text(text)
+        Text(L10n.s(text))
             .font(monospaced ? .system(size: 12, design: .monospaced) : .system(size: 13))
             .foregroundStyle(warning ? Color(hex: 0xFF9A8A) : PP.soft)
             .lineSpacing(2)
@@ -90,10 +90,9 @@ private struct LicencesList: View {
                 if licences.contains(Licences.playportException) { fileRow("Additional permission", Licences.playportException) }
             }
             PadSectionHeader(text: "Source code")
-            LicenceParagraph(id: "source", text: "The complete source code of this version, with every change Playport "
-                             + "makes to the projects it is built from and how to build it, is published free of charge "
-                             + "beside it, on the release it came from, as Playport-\(BundledLicences.version)-source.tar. "
-                             + "You may copy, change and share Playport under these licences.")
+            LicenceParagraph(id: "source", text: L10n.format(
+                "The complete source code of this version, with every change Playport makes to the projects it is built from and how to build it, is published free of charge beside it, on the release it came from, as Playport-%@-source.tar. You may copy, change and share Playport under these licences.",
+                BundledLicences.version))
             switch BundledLicences.loaded {
             case .success(let licences):
                 PadSectionHeader(text: "Components")

@@ -97,7 +97,7 @@ struct SettingsView: View {
                     VStack(alignment: .leading, spacing: 3) {
                         ForEach(SettingsSection.shown, id: \.self) { s in
                             let on = navigation.settingsSection == s
-                            Text(s.title)
+                            Text(L10n.s(s.title))
                                 .font(.system(size: 15, weight: on ? .semibold : .medium))
                                 .foregroundStyle(on ? PP.background : PP.soft)
                                 .padding(.horizontal, 14)
@@ -256,7 +256,7 @@ struct SettingsNote: View {
     let text: String
 
     var body: some View {
-        Text(text).font(.system(size: 13)).foregroundStyle(PP.muted).lineSpacing(3)
+        Text(L10n.s(text)).font(.system(size: 13)).foregroundStyle(PP.muted).lineSpacing(3)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 2).padding(.top, 12).padding(.bottom, 2)
     }
@@ -564,8 +564,8 @@ private struct AboutSettings: View {
                accessory: .chevron, hint: "Open") {
             AppNavigation.shared.openLicence(.list)
         }
-        SettingsNote(text: "\(BundledLicences.copyright). Playport is free software under the GNU GPL and comes "
-                     + "with ABSOLUTELY NO WARRANTY.")
+        SettingsNote(text: L10n.format("%@. Playport is free software under the GNU GPL and comes with ABSOLUTELY NO WARRANTY.",
+                                      L10n.s(BundledLicences.copyright)))
     }
 
     private var version: String {

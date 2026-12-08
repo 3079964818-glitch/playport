@@ -55,7 +55,7 @@ struct LaunchScreen: View {
                         ForEach(LaunchProgress.steps(dependencies: launch.installsDependencies), id: \.self) { s in
                             Circle().fill(launch.stage > s ? PP.accent : PP.line).frame(width: 8, height: 8)
                         }
-                        Text(LaunchProgress.status(launch.stage, part: launch.dependencyPart, elapsed: elapsed))
+                        Text(L10n.s(LaunchProgress.status(launch.stage, part: launch.dependencyPart, elapsed: elapsed)))
                             .font(.system(size: 14)).foregroundStyle(PP.soft).monospacedDigit()
                             .accessibilityIdentifier("launch-status")
                     }
@@ -64,8 +64,8 @@ struct LaunchScreen: View {
                     if slow, case .waitingForJit(let until) = launch.step {
                         LaunchSteps(current: .jit, failed: nil, dependencies: launch.installsDependencies) {
                             VStack(alignment: .leading, spacing: 3) {
-                                Text("Gives up in \(max(0, Int(until.timeIntervalSince(ctx.date)))) s").monospacedDigit()
-                                Text(LaunchFix.slowJit(tunnelUp: LocalDevVPN.tunnelUp))
+                                Text(L10n.format("Gives up in %lld s", Int64(max(0, Int(until.timeIntervalSince(ctx.date)))))).monospacedDigit()
+                                Text(L10n.s(LaunchFix.slowJit(tunnelUp: LocalDevVPN.tunnelUp)))
                             }
                         }
                         .frame(width: 420)
@@ -78,7 +78,7 @@ struct LaunchScreen: View {
                     Spacer()
                     // What the checks before the Play found that does not stop it (SetupChecklist.notes).
                     ForEach(notes, id: \.self) { n in
-                        Text(n).font(.system(size: 13, weight: .semibold)).foregroundStyle(PP.accent)
+                        Text(L10n.s(n)).font(.system(size: 13, weight: .semibold)).foregroundStyle(PP.accent)
                     }
                     LaunchTip().padding(.bottom, 26)
                 }
@@ -212,7 +212,7 @@ struct PlayContinuingScreen: View {
             LaunchBackdrop(art: art, title: next.title)
             VStack(spacing: 18) {
                 LaunchTitle(name: next.title)
-                Text(LaunchProgress.continuing(title: next.title)).font(.system(size: 14)).foregroundStyle(PP.soft)
+                Text(L10n.s(LaunchProgress.continuing(title: next.title))).font(.system(size: 14)).foregroundStyle(PP.soft)
                     .accessibilityIdentifier("launch-status")
             }
             .frame(maxHeight: .infinity, alignment: .top)
@@ -294,7 +294,7 @@ struct LaunchSteps<Detail: View>: View {
                     }
                     .frame(width: 18)
                     VStack(alignment: .leading, spacing: 3) {
-                        Text(LaunchProgress.stepName(s)).font(.system(size: 14, weight: .semibold))
+                        Text(L10n.s(LaunchProgress.stepName(s))).font(.system(size: 14, weight: .semibold))
                             .foregroundStyle(s > at ? PP.muted : PP.text)
                         if s == at { detail().font(.system(size: 12)).foregroundStyle(PP.soft).fixedSize(horizontal: false, vertical: true) }
                     }
@@ -365,12 +365,12 @@ struct LaunchFailureView: View {
         let jitGuidance = JitMethod.debuggerFailure(in: m.text)
         ZStack {
             VStack(spacing: 14) {
-                Text(m.title).font(PP.display(30)).multilineTextAlignment(.center).lineLimit(2)
+                Text(L10n.s(m.title)).font(PP.display(30)).multilineTextAlignment(.center).lineLimit(2)
                 LaunchSteps(current: m.step ?? .jit, failed: m.step ?? .jit, dependencies: m.installedDependencies == true) {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(jitGuidance ?? m.text)
+                        Text(L10n.s(jitGuidance ?? m.text))
                         if jitGuidance == nil {
-                            Text(LaunchFix.failed(m.step ?? .jit, tunnelUp: session.tunnelUp)).foregroundStyle(PP.accent)
+                            Text(L10n.s(LaunchFix.failed(m.step ?? .jit, tunnelUp: session.tunnelUp))).foregroundStyle(PP.accent)
                         }
                     }
                 }
